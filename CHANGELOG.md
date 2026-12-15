@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
 ### Added
  
+- Snake finds the closest food using Manhattan distance and moves towards it,
+  choosing the safe move that gets its head closest to that food. If there is
+  no food on the board it falls back to a random safe move.
+- Helper functions `manhattanDistance()` and `findClosestFood()` in `index.js`.
 - Pull request template (`.github/pull_request_template.md`).
 - This `CHANGELOG.md` file.
 - Snake avoids colliding with other snakes when choosing its next move.
@@ -18,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
 ### Changed
  
+- Snake no longer picks a purely random safe move when food is available.
 - Author name in `info()` set to `Snake`.
  
 ## [0.1.0]
