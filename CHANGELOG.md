@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
 ### Added
  
+- `.editorconfig` file so every editor uses the same style: UTF-8, LF line
+  endings, 2-space indentation, a final newline and no trailing whitespace
+  (Markdown keeps trailing spaces; Dockerfile uses 4-space indentation).
 - Snake considers head-to-head movement: it avoids squares that another snake
   of the same length or longer could also move into next turn. If every safe
   move is risky, it still picks one of them instead of giving up.
