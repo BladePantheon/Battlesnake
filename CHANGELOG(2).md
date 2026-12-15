@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Prettier code formatter as a dev dependency, configured with the default
+  options (empty `.prettierrc`) and a `.prettierignore` for `node_modules`,
+  `package-lock.json` and generated folders.
+- Formatted the whole codebase with Prettier.
+- npm scripts `format` (formats all files) and `format:check` (checks
+  formatting without changing files).
+- `.editorconfig` file so every editor uses the same style: UTF-8, LF line
+  endings, 2-space indentation, a final newline and no trailing whitespace
+  (Markdown keeps trailing spaces; Dockerfile uses 4-space indentation).
+- Snake considers head-to-head movement: it avoids squares that another snake
+  of the same length or longer could also move into next turn. If every safe
+  move is risky, it still picks one of them instead of giving up.
+- Helper function `isHeadToHeadRisk()` in `index.js`.
+- Snake finds the closest food using Manhattan distance and moves towards it,
+  choosing the safe move that gets its head closest to that food. If there is
+  no food on the board it falls back to a random safe move.
+- Helper functions `manhattanDistance()` and `findClosestFood()` in `index.js`.
+- Pull request template (`.github/pull_request_template.md`).
+- This `CHANGELOG.md` file.
+- Snake avoids colliding with other snakes when choosing its next move.
+- Snake avoids colliding with its own body when choosing its next move.
+- Snake avoids moving out of bounds (walls) when choosing its next move.
+- Custom snake appearance: colour `#00E5C7`, `smart-caterpillar` head and `bolt` tail.
+
+### Changed
+
+- Prettier uses its default options (empty `.prettierrc`, no overrides) and
+  the pull request template is now formatted to match them.
+- Snake no longer picks a purely random safe move when food is available.
+- Author name in `info()` set to `Snake`.
+
+## [0.1.0]
+
+### Added
+
+- Initial project from the official Battlesnake JavaScript starter template
+  (Express server with `/`, `/start`, `/move` and `/end` endpoints).
