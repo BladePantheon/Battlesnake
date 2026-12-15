@@ -1,0 +1,23 @@
+# EditorConfig helps keep a consistent coding style across editors and IDEs.
+# https://editorconfig.org
+ 
+# This is the top-most EditorConfig file
+root = true
+ 
+# Defaults for every file
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+ 
+# Markdown uses two trailing spaces for line breaks, so keep them
+[*.md]
+trim_trailing_whitespace = false
+ 
+# Dockerfiles conventionally use 4-space indentation
+[Dockerfile]
+indent_size = 4
+ 
