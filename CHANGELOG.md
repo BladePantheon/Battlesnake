@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
 ### Added
  
+- Snake considers head-to-head movement: it avoids squares that another snake
+  of the same length or longer could also move into next turn. If every safe
+  move is risky, it still picks one of them instead of giving up.
+- Helper function `isHeadToHeadRisk()` in `index.js`.
 - Snake finds the closest food using Manhattan distance and moves towards it,
   choosing the safe move that gets its head closest to that food. If there is
   no food on the board it falls back to a random safe move.
@@ -31,4 +35,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
 - Initial project from the official Battlesnake JavaScript starter template
   (Express server with `/`, `/start`, `/move` and `/end` endpoints).
- 
