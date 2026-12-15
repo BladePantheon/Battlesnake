@@ -1,14 +1,20 @@
 # Changelog
- 
+
 All notable changes to this project will be documented in this file.
- 
+
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
+
 ## [Unreleased]
- 
+
 ### Added
- 
+
+- Prettier code formatter as a dev dependency, configured with the default
+  options (empty `.prettierrc`) and a `.prettierignore` for `node_modules`,
+  `package-lock.json` and generated folders.
+- Formatted the whole codebase with Prettier.
+- npm scripts `format` (formats all files) and `format:check` (checks
+  formatting without changing files).
 - `.editorconfig` file so every editor uses the same style: UTF-8, LF line
   endings, 2-space indentation, a final newline and no trailing whitespace
   (Markdown keeps trailing spaces; Dockerfile uses 4-space indentation).
@@ -26,15 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Snake avoids colliding with its own body when choosing its next move.
 - Snake avoids moving out of bounds (walls) when choosing its next move.
 - Custom snake appearance: colour `#00E5C7`, `smart-caterpillar` head and `bolt` tail.
- 
+
 ### Changed
- 
+
 - Snake no longer picks a purely random safe move when food is available.
 - Author name in `info()` set to `Snake`.
- 
+
 ## [0.1.0]
- 
+
 ### Added
- 
+
 - Initial project from the official Battlesnake JavaScript starter template
   (Express server with `/`, `/start`, `/move` and `/end` endpoints).
