@@ -112,6 +112,17 @@ function move(gameState) {
     return { move: "down" };
   }
  
+  // Step 5 - Consider head-to-head movement
+  // If another snake that is the same length or longer could move into the same
+  // square next turn, a head-to-head collision would kill us, so avoid those squares.
+  // If every safe move is risky, we still use one of them rather than give up.
+  const myLength = gameState.you.body.length;
+  const nonRiskyMoves = safeMoves.filter(move => {
+    const next = { x: myHead.x + DIRECTIONS[move].x, y: myHead.y + DIRECTIONS[move].y };
+    return !isHeadToHeadRisk(next, gameState.you.id, myLength, gameState.board.snakes);
+  });
+  const candidateMoves = nonRiskyMoves.length > 0 ? nonRiskyMoves : safeMoves;
+ 
   // Step 4 - Find and eat the closest food (Manhattan distance)
   const food = gameState.board.food;
   const closestFood = findClosestFood(myHead, food);
@@ -119,7 +130,7 @@ function move(gameState) {
   let nextMove;
   if (closestFood) {
     // Pick the safe move that brings the head closest to the target food
-    nextMove = safeMoves.reduce((best, move) => {
+    nextMove = candidateMoves.reduce((best, move) => {
       const bestPos = { x: myHead.x + DIRECTIONS[best].x, y: myHead.y + DIRECTIONS[best].y };
       const movePos = { x: myHead.x + DIRECTIONS[move].x, y: myHead.y + DIRECTIONS[move].y };
       return manhattanDistance(movePos, closestFood) < manhattanDistance(bestPos, closestFood)
@@ -128,7 +139,7 @@ function move(gameState) {
     });
   } else {
     // No food on the board: choose a random safe move
-    nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
+    nextMove = candidateMoves[Math.floor(Math.random() * candidateMoves.length)];
   }
  
   console.log(`MOVE ${gameState.turn}: ${nextMove}`)
@@ -155,10 +166,19 @@ function findClosestFood(position, food) {
   return closest;
 }
  
+// Returns true if another snake that is the same length or longer could move
+// its head into the given position next turn (a head-to-head we would lose or tie)
+function isHeadToHeadRisk(position, myId, myLength, snakes) {
+  return snakes.some(snake =>
+    snake.id !== myId &&
+    snake.body.length >= myLength &&
+    manhattanDistance(snake.body[0], position) === 1
+  );
+}
+ 
 runServer({
   info: info,
   start: start,
   move: move,
   end: end
 });
- 
