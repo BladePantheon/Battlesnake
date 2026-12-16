@@ -190,31 +190,51 @@ export function isHeadToHeadRisk(position, myId, myLength, snakes) {
   );
 }
 
-// Flood fill: returns how many free cells can be reached from the start
-// position by moving up, down, left or right.
-export function floodFill(start, gameState) {
-  const { width, height, snakes } = gameState.board;
-  const blocked = new Set(
-    snakes.flatMap((snake) => snake.body.map((part) => `${part.x},${part.y}`)),
-  );
-  const isInside = (cell) =>
-    cell.x >= 0 && cell.x < width && cell.y >= 0 && cell.y < height;
+// Returns a text key for a cell, e.g. { x: 2, y: 3 } -> "2,3", so cells can be stored in a Set
+export function positionKey(position) {
+  return `${position.x},${position.y}`;
+}
 
-  if (!isInside(start) || blocked.has(`${start.x},${start.y}`)) {
+// Returns true if the position is on the board
+export function isInsideBoard(position, board) {
+  return (
+    position.x >= 0 &&
+    position.x < board.width &&
+    position.y >= 0 &&
+    position.y < board.height
+  );
+}
+
+// Flood fill: returns how many free cells can be reached from the start
+// position by moving up, down, left or right. Snake bodies and the board
+// edges act as walls. Used to check whether a move leads into a dead end.
+export function floodFill(start, gameState) {
+  const { board } = gameState;
+  const blocked = new Set(
+    board.snakes.flatMap((snake) =>
+      snake.body.map((part) => positionKey(part)),
+    ),
+  );
+
+  if (!isInsideBoard(start, board) || blocked.has(positionKey(start))) {
     return 0;
   }
 
-  const visited = new Set([`${start.x},${start.y}`]);
+  // Breadth-first search. `next` points at the next cell to visit, which is
+  // faster than removing cells from the front of the array with shift().
+  const visited = new Set([positionKey(start)]);
   const queue = [start];
-  while (queue.length > 0) {
-    const cell = queue.shift();
+  for (let next = 0; next < queue.length; next++) {
     for (const direction of Object.keys(DIRECTIONS)) {
-      const neighbour = nextPosition(cell, direction);
-      const key = `${neighbour.x},${neighbour.y}`;
-      if (!isInside(neighbour) || visited.has(key) || blocked.has(key)) {
+      const neighbour = nextPosition(queue[next], direction);
+      const key = positionKey(neighbour);
+      if (
+        !isInsideBoard(neighbour, board) ||
+        visited.has(key) ||
+        blocked.has(key)
+      ) {
         continue;
       }
-
       visited.add(key);
       queue.push(neighbour);
     }
