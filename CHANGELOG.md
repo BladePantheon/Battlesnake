@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- ESLint as a dev dependency with a flat config (`eslint.config.js`) using
+  ESLint's recommended rules, Node.js globals, ES modules, and extra rules
+  `eqeqeq`, `no-var`, `prefer-const` and `no-unused-vars`.
+- npm scripts `lint` (checks the code) and `lint:fix` (fixes what it can).
 - Prettier code formatter as a dev dependency, configured with the default
   options (empty `.prettierrc`) and a `.prettierignore` for `node_modules`,
   `package-lock.json` and generated folders.
@@ -35,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Prettier uses its default options (empty `.prettierrc`, no overrides) and
+  the pull request template is now formatted to match them.
 - Snake no longer picks a purely random safe move when food is available.
 - Author name in `info()` set to `Snake`.
 
