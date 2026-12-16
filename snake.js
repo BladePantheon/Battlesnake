@@ -193,11 +193,14 @@ export function isHeadToHeadRisk(position, myId, myLength, snakes) {
 // Flood fill: returns how many free cells can be reached from the start
 // position by moving up, down, left or right.
 export function floodFill(start, gameState) {
-  const { width, height } = gameState.board;
+  const { width, height, snakes } = gameState.board;
+  const blocked = new Set(
+    snakes.flatMap((snake) => snake.body.map((part) => `${part.x},${part.y}`)),
+  );
   const isInside = (cell) =>
     cell.x >= 0 && cell.x < width && cell.y >= 0 && cell.y < height;
 
-  if (!isInside(start)) {
+  if (!isInside(start) || blocked.has(`${start.x},${start.y}`)) {
     return 0;
   }
 
@@ -208,7 +211,7 @@ export function floodFill(start, gameState) {
     for (const direction of Object.keys(DIRECTIONS)) {
       const neighbour = nextPosition(cell, direction);
       const key = `${neighbour.x},${neighbour.y}`;
-      if (!isInside(neighbour) || visited.has(key)) {
+      if (!isInside(neighbour) || visited.has(key) || blocked.has(key)) {
         continue;
       }
 
