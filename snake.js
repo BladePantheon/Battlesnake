@@ -62,7 +62,17 @@ export function move(gameState) {
         gameState.board.snakes,
       ),
   );
-  const candidateMoves = nonRiskyMoves.length > 0 ? nonRiskyMoves : safeMoves;
+  const lowRiskMoves = nonRiskyMoves.length > 0 ? nonRiskyMoves : safeMoves;
+
+  // Step 7 - Use flood fill to avoid dead ends
+  // Only keep moves that lead to an area big enough for the whole snake.
+  // If none is big enough, keep the move with the most room.
+  const candidateMoves = filterMovesWithRoom(
+    myHead,
+    lowRiskMoves,
+    gameState,
+    myLength,
+  );
 
   // Step 4 - Find and eat the closest food (Manhattan distance)
   const closestFood = findClosestFood(myHead, gameState.board.food);
@@ -240,4 +250,24 @@ export function floodFill(start, gameState) {
     }
   }
   return visited.size;
+}
+
+// Returns the moves that lead to an area (measured with flood fill) with at
+// least as many free cells as the snake is long. If no move has that much
+// room, returns the move or moves with the most room instead.
+export function filterMovesWithRoom(head, directions, gameState, snakeLength) {
+  const rooms = directions.map((direction) => ({
+    direction,
+    room: floodFill(nextPosition(head, direction), gameState),
+  }));
+
+  const roomyMoves = rooms.filter(({ room }) => room >= snakeLength);
+  if (roomyMoves.length > 0) {
+    return roomyMoves.map(({ direction }) => direction);
+  }
+
+  const mostRoom = Math.max(...rooms.map(({ room }) => room));
+  return rooms
+    .filter(({ room }) => room === mostRoom)
+    .map(({ direction }) => direction);
 }
