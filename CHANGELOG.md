@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Snake can move into another snake's tail when that tail is going to move
+  away this turn. The tail is still treated as blocked if that snake has just
+  eaten (its last two body parts share a square) or its head is next to food,
+  because then its tail will not move.
+- Helper functions `hitsSnake()` and `tailWillMove()` in `index.js`.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
