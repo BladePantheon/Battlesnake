@@ -14,6 +14,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   eaten (its last two body parts share a square) or its head is next to food,
   because then its tail will not move.
 - Helper functions `hitsSnake()` and `tailWillMove()` in `index.js`.
+- Jest test setup: `jest` and `@jest/globals` as dev dependencies,
+  `jest.config.js` (native ES modules, tests in `tests/`, coverage of
+  `snake.js`), and npm scripts `test` and `test:coverage`.
+- First test suite `tests/snake.test.js` with 9 tests for `info()`,
+  `manhattanDistance()`, `nextPosition()`, `findClosestFood()` and `move()`.
+- `eslint-plugin-jest` with its recommended rules for files in `tests/`.
+
+### Changed
+
+- Moved the snake's logic from `index.js` into a new `snake.js` module that
+  exports its functions, so tests can import them without starting the
+  server. `index.js` now only starts the server.
+- Turned off `unicorn/no-asterisk-prefix-in-documentation-comments` so
+  standard JSDoc comments are allowed.
+- Coverage reports (`coverage/`) are ignored by Git.
 
 ## [1.0.0] - 2026-12-16
 
