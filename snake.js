@@ -62,7 +62,17 @@ export function move(gameState) {
         gameState.board.snakes,
       ),
   );
-  const candidateMoves = nonRiskyMoves.length > 0 ? nonRiskyMoves : safeMoves;
+  const lowRiskMoves = nonRiskyMoves.length > 0 ? nonRiskyMoves : safeMoves;
+
+  // Step 7 - Use flood fill to avoid dead ends
+  // Only keep moves that lead to an area big enough for the whole snake.
+  // If none is big enough, keep the move with the most room.
+  const candidateMoves = filterMovesWithRoom(
+    myHead,
+    lowRiskMoves,
+    gameState,
+    myLength,
+  );
 
   // Step 4 - Find and eat the closest food (Manhattan distance)
   const closestFood = findClosestFood(myHead, gameState.board.food);
@@ -188,4 +198,76 @@ export function isHeadToHeadRisk(position, myId, myLength, snakes) {
       snake.body.length >= myLength &&
       manhattanDistance(snake.body[0], position) === 1,
   );
+}
+
+// Returns a text key for a cell, e.g. { x: 2, y: 3 } -> "2,3", so cells can be stored in a Set
+export function positionKey(position) {
+  return `${position.x},${position.y}`;
+}
+
+// Returns true if the position is on the board
+export function isInsideBoard(position, board) {
+  return (
+    position.x >= 0 &&
+    position.x < board.width &&
+    position.y >= 0 &&
+    position.y < board.height
+  );
+}
+
+// Flood fill: returns how many free cells can be reached from the start
+// position by moving up, down, left or right. Snake bodies and the board
+// edges act as walls. Used to check whether a move leads into a dead end.
+export function floodFill(start, gameState) {
+  const { board } = gameState;
+  const blocked = new Set(
+    board.snakes.flatMap((snake) =>
+      snake.body.map((part) => positionKey(part)),
+    ),
+  );
+
+  if (!isInsideBoard(start, board) || blocked.has(positionKey(start))) {
+    return 0;
+  }
+
+  // Breadth-first search. `next` points at the next cell to visit, which is
+  // faster than removing cells from the front of the array with shift().
+  const visited = new Set([positionKey(start)]);
+  const queue = [start];
+  for (let next = 0; next < queue.length; next++) {
+    for (const direction of Object.keys(DIRECTIONS)) {
+      const neighbour = nextPosition(queue[next], direction);
+      const key = positionKey(neighbour);
+      if (
+        !isInsideBoard(neighbour, board) ||
+        visited.has(key) ||
+        blocked.has(key)
+      ) {
+        continue;
+      }
+      visited.add(key);
+      queue.push(neighbour);
+    }
+  }
+  return visited.size;
+}
+
+// Returns the moves that lead to an area (measured with flood fill) with at
+// least as many free cells as the snake is long. If no move has that much
+// room, returns the move or moves with the most room instead.
+export function filterMovesWithRoom(head, directions, gameState, snakeLength) {
+  const rooms = directions.map((direction) => ({
+    direction,
+    room: floodFill(nextPosition(head, direction), gameState),
+  }));
+
+  const roomyMoves = rooms.filter(({ room }) => room >= snakeLength);
+  if (roomyMoves.length > 0) {
+    return roomyMoves.map(({ direction }) => direction);
+  }
+
+  const mostRoom = Math.max(...rooms.map(({ room }) => room));
+  return rooms
+    .filter(({ room }) => room === mostRoom)
+    .map(({ direction }) => direction);
 }
