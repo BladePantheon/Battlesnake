@@ -48,12 +48,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Linted the whole codebase: `npm run lint` and `npm run format:check` now
+  pass with no problems.
+- Refactored `move()` into smaller helper functions (`getSafeMoves()`,
+  `nextPosition()`, `moveTowards()`) to reduce its cognitive complexity.
+  The snake's behaviour is unchanged.
+- `DIRECTIONS` is now a module-level constant.
+- `findClosestFood()` returns `undefined` instead of `null` when there is
+  no food.
+- Replaced `Array#reduce()` with a `for...of` loop when choosing the move
+  towards food.
+- Renamed `req`/`res` to `request`/`response` in `server.js`.
+- Removed the unused `gameState` parameter from `start()` and `end()`.
+- Removed the starter template's `TODO` comments now that those steps are done.
 - Renamed `.github/pull_request_template(4).md` back to
   `.github/pull_request_template.md` so GitHub uses it again.
 - Prettier uses its default options (empty `.prettierrc`, no overrides) and
   the pull request template is now formatted to match them.
 - Snake no longer picks a purely random safe move when food is available.
 - Author name in `info()` set to `Snake`.
+
+### Fixed
+
+- `package.json` and `package-lock.json` now include the ESLint plugins, so
+  `npm run lint` works after a fresh `npm install`.
+
+### Security
+
+- Disabled Express's `X-Powered-By` header so the server does not reveal
+  that it runs Express.
 
 ## [0.1.0]
 
