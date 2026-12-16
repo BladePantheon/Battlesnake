@@ -1,9 +1,19 @@
 import express from "express";
 
-export default function runServer(handlers) {
+// Builds the Express app with the Battlesnake API routes.
+// Kept separate from runServer() so tests can call the routes without
+// starting a real server on a port.
+export function createApp(handlers) {
   const app = express();
   app.disable("x-powered-by"); // don't reveal that the server runs Express
   app.use(express.json());
+
+  // Add the Server header to every response. This must come before the
+  // routes, because a route that sends a response ends the request.
+  app.use(function (request, response, next) {
+    response.set("Server", "battlesnake/github/starter-snake-javascript");
+    next();
+  });
 
   app.get("/", (request, response) => {
     response.send(handlers.info());
@@ -23,10 +33,12 @@ export default function runServer(handlers) {
     response.send("ok");
   });
 
-  app.use(function (request, response, next) {
-    response.set("Server", "battlesnake/github/starter-snake-javascript");
-    next();
-  });
+  return app;
+}
+
+// Starts the Battlesnake web server
+export default function runServer(handlers) {
+  const app = createApp(handlers);
 
   const host = "0.0.0.0";
   const port = process.env.PORT || 8000;
