@@ -6,6 +6,7 @@ import globals from "globals";
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import sonarjs from "eslint-plugin-sonarjs";
 import unicorn from "eslint-plugin-unicorn";
+import jest from "eslint-plugin-jest";
 import eslintConfigPrettier from "eslint-config-prettier";
 
 export default [
@@ -46,6 +47,22 @@ export default [
       "no-var": "error", // use let/const instead of var
       "prefer-const": "error", // use const when a variable is never reassigned
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }], // allow unused args starting with _
+      // JSDoc comments use a "*" at the start of each line, so allow it
+      "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
+    },
+  },
+
+  // eslint-plugin-jest: rules for test files, e.g. no focused (.only) or
+  // disabled (.skip) tests, and every test must contain an expect()
+  {
+    files: ["tests/**/*.test.js"],
+    ...jest.configs["flat/recommended"],
+    languageOptions: {
+      ...jest.configs["flat/recommended"].languageOptions,
+      globals: {
+        ...globals.node,
+        ...globals.jest,
+      },
     },
   },
 
