@@ -41,8 +41,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   choosing the safe move that gets its head closest to that food. If there is
   no food on the board it falls back to a random safe move.
 - Helper functions `manhattanDistance()` and `findClosestFood()` in `index.js`.
-- Pull request template (`.github/pull_request_template.md`).
-- This `CHANGELOG.md` file.
+- GitHub project board, copied from the course template and linked to this
+  repository, to track the requirements. The "Item added", "Item closed" and
+  "Auto-add to project" workflows are enabled, so new issues and pull
+  requests are added automatically and closed ones move to Done.
+- Pull request template (`.github/pull_request_template.md`) that GitHub
+  loads into every new pull request, with sections for a description, the
+  related issue, the type of change, how it was tested and a checklist
+  (Prettier, ESLint, CHANGELOG, documentation).
+- This `CHANGELOG.md` file, following the Keep a Changelog format and
+  Semantic Versioning, to record every notable change in each release.
 - Snake avoids colliding with other snakes when choosing its next move.
 - Snake avoids colliding with its own body when choosing its next move.
 - Snake avoids moving out of bounds (walls) when choosing its next move.
