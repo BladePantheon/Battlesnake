@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-16
+
 ### Added
 
 - ESLint plugins, all enabled in `eslint.config.js`:
@@ -70,6 +72,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Removed `esl`, an unrelated package (a FreeSwitch client) that had been
+  installed by mistake, and added the missing `eslint-plugin-unicorn` and
+  `@eslint-community/eslint-plugin-eslint-comments` dev dependencies.
 - `package.json` and `package-lock.json` now include the ESLint plugins, so
   `npm run lint` works after a fresh `npm install`.
 
@@ -84,3 +89,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project from the official Battlesnake JavaScript starter template
   (Express server with `/`, `/start`, `/move` and `/end` endpoints).
+
+[Unreleased]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/BladePantheon/Battlesnake/releases/tag/v1.0.0
