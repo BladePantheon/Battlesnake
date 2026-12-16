@@ -13,13 +13,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   away this turn. The tail is still treated as blocked if that snake has just
   eaten (its last two body parts share a square) or its head is next to food,
   because then its tail will not move.
-- Helper functions `hitsSnake()` and `tailWillMove()` in `index.js`.
+- Helper functions `hitsSnake()` and `tailWillMove()` (now in `snake.js`).
 - Jest test setup: `jest` and `@jest/globals` as dev dependencies,
   `jest.config.js` (native ES modules, tests in `tests/`, coverage of
   `snake.js`), and npm scripts `test` and `test:coverage`.
 - First test suite `tests/snake.test.js` with 9 tests for `info()`,
   `manhattanDistance()`, `nextPosition()`, `findClosestFood()` and `move()`.
 - `eslint-plugin-jest` with its recommended rules for files in `tests/`.
+- Flood fill algorithm (`floodFill()` in `snake.js`), written with TDD. It
+  counts how many free cells can be reached from a position, treating the
+  board edges and snake bodies as walls.
+- Snake uses flood fill to choose its next move: it skips moves that lead
+  into an area smaller than its own length (a dead end), even if the closest
+  food is inside it. If every move leads to a small area, it takes the one
+  with the most room. New helper `filterMovesWithRoom()`.
+- Helper functions `positionKey()` and `isInsideBoard()` in `snake.js`.
+- Test suite `tests/flood-fill.test.js` with 9 tests for flood fill,
+  `filterMovesWithRoom()` and the dead-end behaviour of `move()`.
 
 ### Changed
 
