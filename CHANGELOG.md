@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- ESLint plugins, all enabled in `eslint.config.js`:
+  - `eslint-config-prettier` (last in the config) turns off rules that
+    conflict with Prettier.
+  - `eslint-plugin-sonarjs` finds bugs and code smells.
+  - `eslint-plugin-unicorn` enforces modern, consistent JavaScript.
+  - `@eslint-community/eslint-plugin-eslint-comments` checks
+    `eslint-disable` comments. This is the maintained successor of
+    `eslint-plugin-eslint-comments`, which no longer works with ESLint 10.
+- ESLint reports unused `eslint-disable` comments as errors.
 - ESLint as a dev dependency with a flat config (`eslint.config.js`) using
   ESLint's recommended rules, Node.js globals, ES modules, and extra rules
   `eqeqeq`, `no-var`, `prefer-const` and `no-unused-vars`.
@@ -39,6 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Renamed `.github/pull_request_template(4).md` back to
+  `.github/pull_request_template.md` so GitHub uses it again.
 - Prettier uses its default options (empty `.prettierrc`, no overrides) and
   the pull request template is now formatted to match them.
 - Snake no longer picks a purely random safe move when food is available.
