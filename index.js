@@ -104,12 +104,44 @@ function getSafeMoves(gameState) {
     // Step 2 - Prevent your Battlesnake from colliding with itself
     // Step 3 - Prevent your Battlesnake from colliding with other Battlesnakes
     // gameState.board.snakes includes your own snake, so this covers both steps.
-    const hitsSnake = gameState.board.snakes.some((snake) =>
-      snake.body.some((part) => part.x === next.x && part.y === next.y),
+    // Another snake's tail is allowed if it will move away this turn.
+    const collides = gameState.board.snakes.some((snake) =>
+      hitsSnake(next, snake, gameState.you.id, gameState.board.food),
     );
 
-    return !isBackwards && !isOutOfBounds && !hitsSnake;
+    return !isBackwards && !isOutOfBounds && !collides;
   });
+}
+
+// Returns true if moving into the position would hit the given snake.
+// Another snake's tail is not a collision when it will move away this turn
+// (Step 6 - allow moving into another snake's tail).
+function hitsSnake(position, snake, myId, food) {
+  const lastIndex = snake.body.length - 1;
+  return snake.body.some((part, index) => {
+    if (part.x !== position.x || part.y !== position.y) {
+      return false;
+    }
+    const isMovingTail =
+      index === lastIndex && snake.id !== myId && tailWillMove(snake, food);
+    return !isMovingTail;
+  });
+}
+
+// Returns true if the snake's tail will move out of its square next turn.
+// The tail stays where it is if the snake has just eaten (its last two body
+// parts are on the same square) or might eat this turn (its head is next to food).
+function tailWillMove(snake, food) {
+  if (snake.body.length < 2) {
+    return false;
+  }
+  const tail = snake.body.at(-1);
+  const beforeTail = snake.body.at(-2);
+  const hasJustEaten = tail.x === beforeTail.x && tail.y === beforeTail.y;
+  const canEatNow = food.some(
+    (item) => manhattanDistance(snake.body[0], item) === 1,
+  );
+  return !hasJustEaten && !canEatNow;
 }
 
 // Returns the position the head would be in after moving in the given direction
