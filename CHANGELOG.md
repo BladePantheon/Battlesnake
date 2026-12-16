@@ -28,17 +28,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   food is inside it. If every move leads to a small area, it takes the one
   with the most room. New helper `filterMovesWithRoom()`.
 - Helper functions `positionKey()` and `isInsideBoard()` in `snake.js`.
+- Test coverage of at least 50% is now enforced: `jest.config.js` has a
+  `coverageThreshold` of 50% for statements, branches, functions and lines,
+  so `npm run test:coverage` fails if coverage drops below it. Coverage is
+  measured over all project code (everything except `index.js`, config
+  files and tests) and is currently about 95%.
+- Test suite `tests/server.test.js` (6 tests) for the `/`, `/start`, `/move`
+  and `/end` routes and the response headers, using `supertest`.
+- Test suite `tests/snake-rules.test.js` (19 tests) for `start()`, `end()`,
+  `getSafeMoves()`, `move()`, `moveTowards()`, `tailWillMove()`,
+  `hitsSnake()`, `isHeadToHeadRisk()`, `positionKey()` and `isInsideBoard()`.
+- `supertest` as a dev dependency.
 - Test suite `tests/flood-fill.test.js` with 9 tests for flood fill,
   `filterMovesWithRoom()` and the dead-end behaviour of `move()`.
 
 ### Changed
 
+- `server.js` exports a new `createApp()` function that builds the Express
+  app, so the routes can be tested without starting the server.
+  `runServer()` uses it and works as before.
 - Moved the snake's logic from `index.js` into a new `snake.js` module that
   exports its functions, so tests can import them without starting the
   server. `index.js` now only starts the server.
 - Turned off `unicorn/no-asterisk-prefix-in-documentation-comments` so
   standard JSDoc comments are allowed.
 - Coverage reports (`coverage/`) are ignored by Git.
+
+### Fixed
+
+- The `Server: battlesnake/github/starter-snake-javascript` header is now
+  sent. Its middleware was registered after the routes, so it never ran.
 
 ## [1.0.0] - 2026-12-16
 
