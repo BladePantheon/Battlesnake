@@ -7,6 +7,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Snake can move into another snake's tail when that tail is going to move
+  away this turn. The tail is still treated as blocked if that snake has just
+  eaten (its last two body parts share a square) or its head is next to food,
+  because then its tail will not move.
+- Helper functions `hitsSnake()` and `tailWillMove()` (now in `snake.js`).
+- Jest test setup: `jest` and `@jest/globals` as dev dependencies,
+  `jest.config.js` (native ES modules, tests in `tests/`, coverage of
+  `snake.js`), and npm scripts `test` and `test:coverage`.
+- First test suite `tests/snake.test.js` with 9 tests for `info()`,
+  `manhattanDistance()`, `nextPosition()`, `findClosestFood()` and `move()`.
+- `eslint-plugin-jest` with its recommended rules for files in `tests/`.
+- Flood fill algorithm (`floodFill()` in `snake.js`), written with TDD. It
+  counts how many free cells can be reached from a position, treating the
+  board edges and snake bodies as walls.
+- Snake uses flood fill to choose its next move: it skips moves that lead
+  into an area smaller than its own length (a dead end), even if the closest
+  food is inside it. If every move leads to a small area, it takes the one
+  with the most room. New helper `filterMovesWithRoom()`.
+- Helper functions `positionKey()` and `isInsideBoard()` in `snake.js`.
+- Test coverage of at least 50% is now enforced: `jest.config.js` has a
+  `coverageThreshold` of 50% for statements, branches, functions and lines,
+  so `npm run test:coverage` fails if coverage drops below it. Coverage is
+  measured over all project code (everything except `index.js`, config
+  files and tests) and is currently about 95%.
+- Test suite `tests/server.test.js` (6 tests) for the `/`, `/start`, `/move`
+  and `/end` routes and the response headers, using `supertest`.
+- Test suite `tests/snake-rules.test.js` (19 tests) for `start()`, `end()`,
+  `getSafeMoves()`, `move()`, `moveTowards()`, `tailWillMove()`,
+  `hitsSnake()`, `isHeadToHeadRisk()`, `positionKey()` and `isInsideBoard()`.
+- `supertest` as a dev dependency.
+- Test suite `tests/flood-fill.test.js` with 9 tests for flood fill,
+  `filterMovesWithRoom()` and the dead-end behaviour of `move()`.
+
+### Changed
+
+- `server.js` exports a new `createApp()` function that builds the Express
+  app, so the routes can be tested without starting the server.
+  `runServer()` uses it and works as before.
+- Moved the snake's logic from `index.js` into a new `snake.js` module that
+  exports its functions, so tests can import them without starting the
+  server. `index.js` now only starts the server.
+- Turned off `unicorn/no-asterisk-prefix-in-documentation-comments` so
+  standard JSDoc comments are allowed.
+- Coverage reports (`coverage/`) are ignored by Git.
+
+### Fixed
+
+- The `Server: battlesnake/github/starter-snake-javascript` header is now
+  sent. Its middleware was registered after the routes, so it never ran.
+
 ## [1.0.1] - 2026-12-25
 
 ### Changed
@@ -47,8 +99,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   choosing the safe move that gets its head closest to that food. If there is
   no food on the board it falls back to a random safe move.
 - Helper functions `manhattanDistance()` and `findClosestFood()` in `index.js`.
-- Pull request template (`.github/pull_request_template.md`).
-- This `CHANGELOG.md` file.
+- GitHub project board, copied from the course template and linked to this
+  repository, to track the requirements. The "Item added", "Item closed" and
+  "Auto-add to project" workflows are enabled, so new issues and pull
+  requests are added automatically and closed ones move to Done.
+- Pull request template (`.github/pull_request_template.md`) that GitHub
+  loads into every new pull request, with sections for a description, the
+  related issue, the type of change, how it was tested and a checklist
+  (Prettier, ESLint, CHANGELOG, documentation).
+- This `CHANGELOG.md` file, following the Keep a Changelog format and
+  Semantic Versioning, to record every notable change in each release.
 - Snake avoids colliding with other snakes when choosing its next move.
 - Snake avoids colliding with its own body when choosing its next move.
 - Snake avoids moving out of bounds (walls) when choosing its next move.
