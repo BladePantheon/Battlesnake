@@ -38,5 +38,3 @@ Closes #
 ## Screenshots / notes (optional)
 
 <!-- Game replays, screenshots, or anything the reviewer should know -->
-
-Claude finished the response
