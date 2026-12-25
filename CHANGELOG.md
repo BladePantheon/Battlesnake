@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Removed a stray line of text from the end of the pull request template.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
