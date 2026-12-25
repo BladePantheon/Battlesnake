@@ -63,6 +63,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `Server: battlesnake/github/starter-snake-javascript` header is now
   sent. Its middleware was registered after the routes, so it never ran.
 
+## [1.0.1] - 2026-12-25
+
+### Changed
+
+- Snake colour changed from `#00E5C7` (turquoise) to `#FF6B35` (orange).
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
@@ -154,5 +160,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial project from the official Battlesnake JavaScript starter template
   (Express server with `/`, `/start`, `/move` and `/end` endpoints).
 
-[Unreleased]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BladePantheon/Battlesnake/releases/tag/v1.0.0

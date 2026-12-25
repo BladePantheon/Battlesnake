@@ -28,7 +28,7 @@ describe("info", () => {
     expect(info()).toEqual({
       apiversion: "1",
       author: "Snake",
-      color: "#00E5C7",
+      color: "#FF6B35",
       head: "smart-caterpillar",
       tail: "bolt",
     });
