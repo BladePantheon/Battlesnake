@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
 ### Added
 
 - Snake can move into another snake's tail when that tail is going to move
@@ -160,6 +162,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial project from the official Battlesnake JavaScript starter template
   (Express server with `/`, `/start`, `/move` and `/end` endpoints).
 
-[Unreleased]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/BladePantheon/Battlesnake/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/BladePantheon/Battlesnake/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BladePantheon/Battlesnake/releases/tag/v1.0.0
