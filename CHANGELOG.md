@@ -39,8 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `getSafeMoves()`, `move()`, `moveTowards()`, `tailWillMove()`,
   `hitsSnake()`, `isHeadToHeadRisk()`, `positionKey()` and `isInsideBoard()`.
 - `supertest` as a dev dependency.
-- Test suite `tests/flood-fill.test.js` with 9 tests for flood fill,
-  `filterMovesWithRoom()` and the dead-end behaviour of `move()`.
+- Test suite `tests/flood-fill.test.js` with 12 tests for flood fill,
+  `filterMovesWithRoom()`, and how `move()` handles dead ends and tails.
 
 ### Changed
 
@@ -56,6 +56,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Snake now really moves into another snake's tail. Flood fill counted
+  the tail as a wall, so the move had no room and was dropped whenever
+  another move had enough. `floodFill()` now accepts cells to treat as free,
+  and `filterMovesWithRoom()` uses it for the square the snake moves into.
 - The `Server: battlesnake/github/starter-snake-javascript` header is now
   sent. Its middleware was registered after the routes, so it never ran.
 

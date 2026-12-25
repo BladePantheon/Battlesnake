@@ -83,6 +83,66 @@ describe("filterMovesWithRoom", () => {
   });
 });
 
+/**
+ * Builds a game state where the other snake's tail, at (3, 3), is directly
+ * to the right of our head and the closest food is just past it.
+ * @param {Array<{x: number, y: number}>} otherBody - The other snake's body, head first
+ * @returns {object} A game state like the one sent to /move
+ */
+function createTailState(otherBody) {
+  const you = {
+    id: "me",
+    body: [
+      { x: 2, y: 3 },
+      { x: 2, y: 2 },
+      { x: 2, y: 1 },
+    ],
+  };
+  const other = { id: "other", body: otherBody };
+  return {
+    turn: 1,
+    board: {
+      width: 7,
+      height: 7,
+      food: [{ x: 5, y: 3 }],
+      snakes: [you, other],
+    },
+    you,
+  };
+}
+
+describe("move into another snake's tail", () => {
+  const otherBody = [
+    { x: 4, y: 5 },
+    { x: 3, y: 5 },
+    { x: 3, y: 4 },
+    { x: 3, y: 3 },
+  ];
+
+  test("follows a tail that will move away to reach the closest food", () => {
+    expect(move(createTailState(otherBody))).toEqual({ move: "right" });
+  });
+
+  test("does not move into the tail of a snake that has just eaten", () => {
+    const grown = [...otherBody, { x: 3, y: 3 }];
+    expect(move(createTailState(grown))).not.toEqual({ move: "right" });
+  });
+
+  test("still avoids a tail that leads into a dead end", () => {
+    // The tail at (3, 3) is walled in, so moving there leaves only 1 cell.
+    const closedIn = [
+      { x: 4, y: 5 },
+      { x: 4, y: 4 },
+      { x: 4, y: 3 },
+      { x: 4, y: 2 },
+      { x: 3, y: 2 },
+      { x: 3, y: 4 },
+      { x: 3, y: 3 },
+    ];
+    expect(move(createTailState(closedIn))).not.toEqual({ move: "right" });
+  });
+});
+
 describe("move with flood fill", () => {
   test("does not enter a dead end, even when the closest food is inside it", () => {
     // Our snake's head is at (3, 3). To the left is a 2-cell pocket,

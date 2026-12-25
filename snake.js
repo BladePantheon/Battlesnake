@@ -217,14 +217,19 @@ export function isInsideBoard(position, board) {
 
 // Flood fill: returns how many free cells can be reached from the start
 // position by moving up, down, left or right. Snake bodies and the board
-// edges act as walls. Used to check whether a move leads into a dead end.
-export function floodFill(start, gameState) {
+// edges act as walls, except for body parts on one of the freeCells (used for
+// a tail that is about to move away). Used to check whether a move leads into
+// a dead end.
+export function floodFill(start, gameState, freeCells = []) {
   const { board } = gameState;
   const blocked = new Set(
     board.snakes.flatMap((snake) =>
       snake.body.map((part) => positionKey(part)),
     ),
   );
+  for (const cell of freeCells) {
+    blocked.delete(positionKey(cell));
+  }
 
   if (!isInsideBoard(start, board) || blocked.has(positionKey(start))) {
     return 0;
@@ -255,11 +260,14 @@ export function floodFill(start, gameState) {
 // Returns the moves that lead to an area (measured with flood fill) with at
 // least as many free cells as the snake is long. If no move has that much
 // room, returns the move or moves with the most room instead.
+// The directions must be safe moves (see getSafeMoves()), so if a move ends on
+// a snake's body, that part is a tail that moves away this turn. Its cell is
+// therefore counted as free.
 export function filterMovesWithRoom(head, directions, gameState, snakeLength) {
-  const rooms = directions.map((direction) => ({
-    direction,
-    room: floodFill(nextPosition(head, direction), gameState),
-  }));
+  const rooms = directions.map((direction) => {
+    const next = nextPosition(head, direction);
+    return { direction, room: floodFill(next, gameState, [next]) };
+  });
 
   const roomyMoves = rooms.filter(({ room }) => room >= snakeLength);
   if (roomyMoves.length > 0) {
